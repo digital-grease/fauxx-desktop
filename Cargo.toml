@@ -170,7 +170,7 @@ semver = "=1.0.28"
 # browser's, and every input the browser accepts but our parser rejects becomes
 # a FAIL-OPEN in a security control. Already in the graph via reqwest and
 # chromiumoxide at this version, so the direct edge adds no new crate.
-url = "=2.5.8"
+url = "=2.5.9"
 # DEV-ONLY (apps/desktop tests): the exact font-resolution stack the GUI runs on
 # at startup, so the bundled-font tests exercise the real path rather than a
 # hand-rolled parser. iced 0.14 -> cosmic-text 0.15 -> fontdb 0.23 -> ttf-parser
