@@ -108,7 +108,7 @@ zeroize = "=1.8.2"
 sha2 = "=0.10.9"
 # Persona ids (UUID v4) for the persona model that mirrors the Android
 # SyntheticPersona.
-uuid = { version = "=1.23.3", features = ["v4", "serde"] }
+uuid = { version = "=1.29.3", features = ["v4", "serde"] }
 # Per-OS application data/config directories for the store and config paths.
 directories = "=6.0.0"
 # Detect the OS light/dark preference so the GUI's "System" theme follows it.
