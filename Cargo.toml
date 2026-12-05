@@ -193,7 +193,7 @@ rand = "=0.10.1"
 # IdleSinceHint / LockedHint. Safe async API (no unsafe), and `tokio` reuses the
 # runtime; pinned to 5.16.0 to match the version ksni already locks (no second
 # copy). Works on both Wayland and X11 (logind is display-server agnostic).
-zbus = { version = "=5.16.0", features = ["tokio"] }
+zbus = { version = "=5.19.0", features = ["tokio"] }
 # macOS/Windows: a safe wrapper over the platform idle-time APIs (IOKit
 # HIDIdleTime / GetLastInputInfo). Referenced ONLY in the macOS/Windows target
 # blocks so its X11 backend never enters the Linux graph. Idle-time only (no lock
