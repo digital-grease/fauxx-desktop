@@ -319,7 +319,7 @@ jobs:
       # github-attestations = true in dist-workspace.toml). Verifiable later
       # with `gh attestation verify <file> --repo digital-grease/fauxx-desktop`.
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: ${{ steps.build.outputs.uploads }}
       - name: Upload local artifacts
@@ -393,7 +393,7 @@ jobs:
       # follow-up.)
       - name: Attest global artifacts provenance
         if: ${{ steps.build.outputs.uploads != '' }}
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: ${{ steps.build.outputs.uploads }}
       - name: Upload global artifacts
