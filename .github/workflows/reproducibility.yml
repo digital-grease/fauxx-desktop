@@ -62,12 +62,12 @@ jobs:
       CARGO_INCREMENTAL: "0"
     steps:
       - name: Checkout build A
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: build-a
           submodules: recursive
       - name: Checkout build B
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: build-b
           submodules: recursive
