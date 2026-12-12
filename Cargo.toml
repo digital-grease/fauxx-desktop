@@ -67,7 +67,7 @@ iced = { version = "=0.14.0", features = ["tokio"] }
 # the archived gtk-rs GTK3 stack: tray-icon (libappindicator -> GTK3 -> glib) is
 # used on Windows and macOS only, while Linux uses `ksni` below. Each app crate
 # wires them per-target; both are gated behind `gui`.
-tray-icon = "=0.24.1"
+tray-icon = "=0.28.0"
 # Linux system tray over the freedesktop StatusNotifierItem spec: pure Rust on
 # zbus (no GTK/glib, no C libdbus), so the Linux GUI graph carries none of the
 # unmaintained gtk-rs GTK3 crates nor the glib unsoundness. Default features =
