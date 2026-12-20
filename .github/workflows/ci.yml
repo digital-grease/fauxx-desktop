@@ -193,7 +193,7 @@ jobs:
       # stay `#[ignore]`d and are not run here).
       - name: install Chromium
         id: chromium
-        uses: browser-actions/setup-chrome@v1
+        uses: browser-actions/setup-chrome@v2
         with:
           chrome-version: stable
       # setup-chrome ships chrome-sandbox without the setuid-root bit the Linux
@@ -223,7 +223,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: install Chromium
         id: chromium
-        uses: browser-actions/setup-chrome@v1
+        uses: browser-actions/setup-chrome@v2
         with:
           chrome-version: stable
       # live_browser.rs looks for the system Chromium at /usr/bin/chromium and
