@@ -143,7 +143,7 @@ mdns-sd = "=0.20.0"
 # literal address is the difference between pairing working and "no route"
 # (#38). Already in the graph as a transitive dependency of mdns-sd at this
 # exact version, so this direct edge adds no new crate.
-if-addrs = "=0.15.0"
+if-addrs = "=0.16.0"
 # HTTP client for the USER-INITIATED update check (`crate::update`). reqwest is
 # already in the graph (chromiumoxide drives the local CDP port with it) but
 # carries NO TLS backend, so HTTPS costs extra crates either way.
