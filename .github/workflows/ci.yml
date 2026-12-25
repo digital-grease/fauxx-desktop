@@ -42,7 +42,7 @@ concurrency:
 jobs:
   fmt:
     name: cargo fmt --check
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -53,7 +53,7 @@ jobs:
 
   clippy:
     name: cargo clippy (default / headless)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -88,7 +88,7 @@ jobs:
 
   feature-leak-guard:
     name: feature-leak guard (no GUI deps in default build)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -147,7 +147,7 @@ jobs:
 
   deny:
     name: cargo deny
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: EmbarkStudios/cargo-deny-action@v2
@@ -156,14 +156,14 @@ jobs:
 
   invariants:
     name: invariant grep-checks
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - run: ./ci/check-invariants.sh
 
   docs:
     name: cargo doc (no broken intra-doc links)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       # Promote every rustdoc lint (chiefly broken/private intra-doc links) to an
       # error so a doc reference that no longer resolves fails CI.
@@ -178,7 +178,7 @@ jobs:
 
   live-gpc:
     name: live GPC (Chromium decoy emit + honoring detection, C3 #18)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -214,7 +214,7 @@ jobs:
 
   live-browser:
     name: live browser (Chromium isolated-profile decoy, C2 #11)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -247,7 +247,7 @@ jobs:
 
   golden-vectors:
     name: golden vectors (crypto + cross-device interop)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -262,7 +262,7 @@ jobs:
 
   extension-js:
     name: extension JS (eslint + node:test)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -283,7 +283,7 @@ jobs:
     # dispatch, never on every push/PR. Surviving mutants are the backlog of
     # missing assertions; the lane is advisory (does not block).
     if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -312,7 +312,7 @@ jobs:
     # crash fails the lane (a real bug); a clean smoke run passes. The fuzz crate
     # is the standalone `fuzz/` package (excluded from the workspace).
     if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@nightly
@@ -363,7 +363,7 @@ jobs:
       - docs
       - golden-vectors
       - extension-js
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: verify all required lanes passed
         run: |
@@ -376,7 +376,7 @@ jobs:
 
   coverage:
     name: coverage (llvm-cov, advisory)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
