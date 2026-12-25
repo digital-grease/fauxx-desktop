@@ -267,7 +267,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "26"
       # Lint + unit-test the WebExtension's security-relevant pure logic (the
       # decoy guardrail blocklist and the native-messaging protocol framing).
       - name: install, lint, test
