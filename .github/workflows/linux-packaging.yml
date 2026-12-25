@@ -52,7 +52,7 @@ env:
 jobs:
   appimage:
     name: Build AppImage (x86_64, glibc 2.35 floor)
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
         with:

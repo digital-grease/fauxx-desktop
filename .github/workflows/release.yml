@@ -54,7 +54,7 @@ jobs:
   # release; on workflow_dispatch without a tag it is a plan-only dry run.
   # ---------------------------------------------------------------------------
   plan:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       val: ${{ steps.plan.outputs.manifest }}
       tag: ${{ steps.tag.outputs.tag }}
@@ -340,7 +340,7 @@ jobs:
     needs:
       - plan
       - build-local-artifacts
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       id-token: write
@@ -416,7 +416,7 @@ jobs:
       - build-local-artifacts
       - build-global-artifacts
     if: ${{ always() && needs.plan.outputs.publishing == 'true' && needs.build-local-artifacts.result == 'success' && needs.build-global-artifacts.result == 'success' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
       id-token: write
@@ -494,7 +494,7 @@ jobs:
       - plan
       - host
     if: ${{ always() }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Confirm release succeeded
         run: |
