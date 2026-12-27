@@ -114,7 +114,7 @@ directories = "=6.0.0"
 # Detect the OS light/dark preference so the GUI's "System" theme follows it.
 # GUI-only (referenced optional by apps/desktop). Safe API over the per-OS theme
 # query (D-Bus portal on Linux, the registry on Windows, defaults on macOS).
-dark-light = "=1.1.1"
+dark-light = "=3.0.0"
 # Object-safe async traits where the API needs `Box<dyn _>` backends (browser,
 # egress); concrete facades use inherent `async fn` and do not need this.
 async-trait = "=0.1.89"
