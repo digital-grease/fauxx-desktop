@@ -298,7 +298,7 @@ jobs:
         run: cargo mutants -p fauxx-core --timeout 120 || true
       - name: upload surviving-mutants report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mutants-report
           path: mutants.out/
@@ -337,7 +337,7 @@ jobs:
           done
       - name: upload any crash corpus
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fuzz-artifacts
           path: fuzz/artifacts/
@@ -393,7 +393,7 @@ jobs:
       - name: measure coverage
         run: cargo llvm-cov --workspace --lcov --output-path lcov.info
       - name: upload coverage (lcov)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-lcov
           path: lcov.info
