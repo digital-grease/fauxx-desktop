@@ -245,7 +245,7 @@ rumqttc = { version = "=0.25.1", default-features = false }
 # dryoc-random 32-byte seed, so ed25519-dalek's rand_core-based generate() is not
 # used and we avoid needing rand_core 0.6 as a direct dep (it would clash with
 # rand 0.10's rand_core 0.9).
-ed25519-dalek = { version = "=2.2.0", default-features = false, features = ["std", "fast", "zeroize"] }
+ed25519-dalek = { version = "=3.0.0", default-features = false, features = ["std", "fast", "zeroize"] }
 
 # --- Search-decoy query generation (C6 H1) ---
 # The harmful-query safety blocklist (ported from the Android `QueryBlocklist`)
